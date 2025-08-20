@@ -1,6 +1,6 @@
 variable "TFE_ORG_NAME" {
-  type      = string
-  sensitive = true
+  type    = string
+  default = "acfaria-hashicorp"
 }
 
 variable "db_name" {
@@ -10,12 +10,13 @@ variable "db_name" {
 
 variable "db_admin" {
   description = "Database admin username"
-  type = string
+  type        = string
 }
 
 variable "region" {
   description = "AWS Region"
   type        = string
+  default     = "us-east-2"
   validation {
     condition     = contains(["us-east-1", "us-east-2", "us-west-1", "us-west-2"], var.region)
     error_message = "Supported regions: us-east-1, us-east-2, us-west-1, us-west-2"
@@ -25,8 +26,9 @@ variable "region" {
 variable "instance_class" {
   description = "Instance Size"
   type        = string
+  default     = "db.t3.micro"
   validation {
-    condition     = contains(["db.r6g.large", "db.r6g.xlarge", "db.r6g.2xlarge"], var.instance_class)
-    error_message = "Supported sizes: db.r6g.large, db.r6g.xlarge, db.r6g.2xlarge"
+    condition     = contains(["db.t3.micro"], var.instance_class)
+    error_message = "Supported sizes: db.t3.micro"
   }
 }
